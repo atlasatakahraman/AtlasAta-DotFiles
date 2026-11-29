@@ -17,7 +17,7 @@
   "python.languageServer": "Pylance",
   "redhat.telemetry.enabled": false,
   "editor.unicodeHighlight.ambiguousCharacters": false,
-  "editor.fontFamily": "'Anthropic Mono Variable', 'monospace', monospace",
+  "editor.fontFamily": "'JetBrains Mono', 'monospace', monospace",
   "workbench.sideBar.location": "right",
   "window.menuBarVisibility": "compact",
   "workbench.activityBar.location": "hidden",
