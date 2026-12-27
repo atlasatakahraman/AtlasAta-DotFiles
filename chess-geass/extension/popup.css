@@ -1,0 +1,45 @@
+/* The colours are the repository owner's design tokens, light and dark. The board and pieces only appear in the pictures. */
+:root {
+  color-scheme: light dark;
+  --card: light-dark(#fffbfd, #1d191b);
+  --field: light-dark(#f5f1f3, #262224);
+  --field-border: light-dark(#dad5d7, #373335);
+  --hover: light-dark(#ece7e9, #2f2b2d);
+  --pressed: light-dark(#e0dcdd, #3b3839);
+  --text: light-dark(#1d1619, #f1ebed);
+  --text-dim: light-dark(#675f62, #9c9598);
+  --accent: light-dark(#dc1360, #ff3a78);
+  --accent-soft: light-dark(#fadae7, #461f2c);
+  --accent-text: light-dark(#9c2f47, #ffc4dd);
+}
+@font-face { font-family: 'Hanken Grotesk'; src: url(HankenGrotesk.woff2) format('woff2'); font-weight: 100 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 320px; padding: 12px; background: var(--card); color: var(--text); font: 400 12.5px/1.4 'Hanken Grotesk', sans-serif; user-select: none; }
+:focus-visible, label:has(> [type=radio]:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+header { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
+h1 { flex: 1; font-size: 15px; font-weight: 600; }
+.switch { display: flex; align-items: center; gap: 6px; height: 24px; color: var(--text-dim); }
+.switch:has(:checked) { color: var(--text); }
+.switch input { appearance: none; width: 30px; height: 17px; border-radius: 9px; background: var(--field-border); }
+.switch input::before { content: ''; display: block; width: 13px; height: 13px; margin: 2px; border-radius: 50%; background: #fff; }
+.switch input:checked { background: var(--accent); }
+.switch input:checked::before { transform: translateX(13px); }
+
+fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 0; border: 0; min-width: 0; }
+legend { margin-bottom: 6px; padding: 0; font-size: 11.5px; font-weight: 500; color: var(--text-dim); }
+fieldset label { position: relative; padding: 4px 4px 5px; border-radius: 8px; background: var(--field); box-shadow: inset 0 0 0 1px var(--field-border); text-align: center; }
+fieldset label img { display: block; width: 100%; aspect-ratio: 136 / 92; margin-bottom: 5px; border-radius: 5px; }
+fieldset input { position: absolute; opacity: 0; pointer-events: none; }
+fieldset:enabled label:hover { background: var(--hover); }
+fieldset:enabled label:active { background: var(--pressed); }
+fieldset label:has(:checked), fieldset:enabled label:has(:checked):hover { background: var(--accent-soft); box-shadow: inset 0 0 0 2px var(--accent); color: var(--accent-text); font-weight: 600; }
+fieldset:disabled label { opacity: .5; }
+
+#note { margin-top: 10px; min-height: 1.4em; color: var(--text-dim); }
+
+/* nothing moves while the stored choice is being put in, and never for a viewer who asked for less motion */
+@media (prefers-reduced-motion: no-preference) {
+  .ready .switch input::before { transition: transform 80ms; }
+  .ready :is(.switch input, fieldset label) { transition: background-color 150ms ease-out, opacity 150ms ease-out; }
+}

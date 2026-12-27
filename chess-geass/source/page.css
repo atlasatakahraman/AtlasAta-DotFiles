@@ -1,0 +1,66 @@
+/* The whole of chess.com in the theme. Comes after the board's styles. It only re-tones chess.com's own colour variables, so every page follows.
+   The page looks like this in chess.com's dark mode only. In light mode just the boards and pieces change.
+   Colours that carry a meaning (win, loss, move ratings, game modes, membership) and the coloured icons stay chess.com's. */
+
+html:root:root:root.dark-mode {
+  --p0: #1f110d; --p1: #2a1813; --p2: #3d251d; --p3: #573a2d; --p4: #75594a; /* panels, from deep to raised */
+  --gold: #977142; --gold-lit: #e6bf5c; --ivory: 248 247 243;
+}
+/* the grey steps turn warm */
+html:root:root:root.dark-mode {
+  --color-gray-900: var(--p1) !important; --color-gray-800: var(--p2) !important; --color-gray-700: var(--p3) !important; --color-gray-600: var(--p4) !important;
+  --color-transparent-white-50: rgb(var(--ivory) / .68) !important; --color-transparent-white-40: rgb(var(--ivory) / .66) !important; /* used as faint text on the table */
+}
+
+html:root:root:root.dark-mode, html:root:root:root.dark-mode .dark-mode {
+  --color-gray-500: #a18c7b !important; --color-gray-400: #c8baa6 !important; --color-gray-300: #dfd4c2 !important; --color-gray-200: #ebe2d2 !important; --color-gray-100: #f3ecdf !important; --color-gray-75: #f9f5ec !important;
+
+  --color-bg-opaque: var(--p1) !important; --color-bg-opaque-lighter: var(--p2) !important; --color-bg-primary: var(--p2) !important; --color-bg-surface: var(--p1) !important;
+  --color-bg-panel: color-mix(in srgb, var(--p1) 93%, transparent) !important; --color-bg-toaster: var(--p2) !important; --color-bg-tooltip: color-mix(in srgb, var(--p0) 95%, transparent) !important;
+  --color-bg-overlay: rgb(20 10 7 / .8) !important; --color-bg-overlay-subtle: rgb(20 10 7 / .55) !important;
+  --color-bg-gradient-modal: linear-gradient(180deg, var(--p2), var(--p0)) !important;
+  --color-bg-input: rgb(0 0 0 / .28) !important; --color-bg-selected: rgb(230 191 92 / .3) !important;
+  --color-bg-item-highlighted: rgb(230 191 92 / .14) !important; --color-bg-item-new: rgb(230 191 92 / .16) !important;
+
+  --color-border-default: rgb(151 113 66 / .45) !important; --color-border-default-hovered: rgb(230 191 92 / .6) !important; --color-border-subtler: rgb(151 113 66 / .55) !important;
+  --color-border-subtle: rgb(151 113 66 / .8) !important; --color-border-subtlest: rgb(151 113 66 / .25) !important; --color-border-opaque: #6b4d30 !important;
+  --color-border-active: var(--gold) !important; --color-border-selected: var(--gold-lit) !important;
+
+  --color-text-boldest: rgb(var(--ivory)) !important; --color-text-bolder: rgb(var(--ivory) / .9) !important; --color-text-default: rgb(var(--ivory) / .78) !important;
+  --color-text-default-hovered: rgb(var(--ivory) / .92) !important; --color-text-subtle: rgb(var(--ivory) / .68) !important; --color-text-placeholder: rgb(var(--ivory) / .55) !important;
+  --color-text-link: var(--gold-lit) !important; --color-text-link-hovered: #ffe9ad !important; --color-text-brand: var(--gold-lit) !important; --color-text-info: var(--gold-lit) !important;
+
+  /* the meaning stays, only lighter, so it reads on wood */
+  --color-text-danger: #ff9d8a !important; --color-text-loss: #ff9d8a !important; --color-text-success: #a5d46f !important; --color-text-win: #a5d46f !important;
+
+  --color-icon-brand: var(--gold-lit) !important; --color-icon-danger: #ff9d8a !important; --color-icon-default: rgb(var(--ivory) / .58) !important; --color-icon-default-hovered: rgb(var(--ivory) / .8) !important;
+  --color-bg-progress-completed: #c99a3f !important; --color-chart-line: var(--gold-lit) !important; --color-chart-fill: rgb(230 191 92 / .1) !important;
+}
+
+/* small boards made of single pictures: ours, wherever chess.com shows its own set */
+html:root:root:root:root img.game-preview-lazy-board { content: var(--theme-board-style-image); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/wp.png"] { content: var(--theme-piece-set-wp); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/wr.png"] { content: var(--theme-piece-set-wr); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/wn.png"] { content: var(--theme-piece-set-wn); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/wb.png"] { content: var(--theme-piece-set-wb); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/wq.png"] { content: var(--theme-piece-set-wq); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/wk.png"] { content: var(--theme-piece-set-wk); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/bp.png"] { content: var(--theme-piece-set-bp); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/br.png"] { content: var(--theme-piece-set-br); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/bn.png"] { content: var(--theme-piece-set-bn); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/bb.png"] { content: var(--theme-piece-set-bb); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/bq.png"] { content: var(--theme-piece-set-bq); }
+html:root:root:root:root img:is([src*="/image/"], [src*="/pieces/"])[src$="/bk.png"] { content: var(--theme-piece-set-bk); }
+
+html:root:root:root.dark-mode :is(.cc-switch-label, [class*='cc-switch-label_']) { --activeLabelColor: #c99a3f; }
+html:root:root:root.dark-mode .standings_header { background: #93262f !important; }
+/* a thin gold edge on every card, like the line around the table */
+html:root:root:root.dark-mode .cc-section { box-shadow: 0 0 0 .1rem rgb(151 113 66 / .4) !important; }
+
+/* the page itself, without a board: the table and its light, no gold line around the window */
+html:root:root:root.dark-mode body:not(.board-layout)::before { display: none !important; }
+
+html:root:root:root.dark-mode ::selection { background: #93262f; color: #f8f7f3; }
+html:root:root:root.dark-mode [class*='cc-icon-button-primary'] { background-image: linear-gradient(180deg, #b23a3f, #93262f) !important; }
+/* the number of the page one is on: chess.com writes it dark, for a white button */
+html:root:root:root.dark-mode [class*='cc-button-component'][class*=' active_'] { color: #f8f7f3 !important; }

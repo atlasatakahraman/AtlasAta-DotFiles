@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Chess Geass",
+  "version": "0.1.1",
+  "description": "A fan-made look for chess.com, after the chess in Code Geass. It changes styles only and never reads the game.",
+  "permissions": ["storage"],
+  "icons": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png" },
+  "action": {
+    "default_title": "Chess Geass",
+    "default_popup": "popup.html",
+    "default_icon": { "16": "icon-16.png", "32": "icon-32.png", "48": "icon-48.png", "128": "icon-128.png" }
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.chess.com/*"],
+      "css": ["theme.css"],
+      "js": ["view.js"],
+      "run_at": "document_start"
+    }
+  ]
+}
