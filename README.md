@@ -7,7 +7,7 @@ Personal dotfiles for a **dual-boot** machine: Windows 10 Pro and Arch Linux (Hy
 
 | Branch | Holds | Deployed on |
 |---|---|---|
-| `main` | Shared material only: fonts, licences, the OpenClaude config | nowhere: cherry-picked into `windows` |
+| `main` | Shared material only: fonts, licences, the OpenClaude config, the chess.com theme | nowhere: cherry-picked into `windows` |
 | `windows` | Windows-side config, including Claude Code's `CLAUDE.md` and `settings.json` | Windows, checked out at `C:\dev\AtlasAta-DotFiles` |
 | `archlinux` | Selected Arch config (Hyprland, fish, Caelestia, GTK/Qt, editors, apps), including `~/.claude/CLAUDE.md` and `settings.json` | Arch: the repo's working tree is `$HOME`; `.gitignore` whitelists what is tracked |
 
@@ -35,11 +35,16 @@ New-Item -ItemType SymbolicLink -Path $HOME\.claude\CLAUDE.md -Target C:\dev\Atl
 Not to be confused with `agent/openclaude/CLAUDE.md` and `agent/claude/default/.claude/instructions.md`:
 OpenClaude multi-provider configs, not linked anywhere.
 
+## Chess Geass
+
+[`chess-geass/`](chess-geass/README.md) is a browser extension that gives chess.com a look after the chess in Code Geass.
+Load `chess-geass/extension` unpacked; its README has the steps.
+
 ## License
 
 **GPL-3.0-only** — [LICENSE](LICENSE). Use, modify and redistribute under the GPL's terms.
 
 Third-party material keeps its own licence and is not covered by that grant — notably
-everything under `fonts/`.
+everything under `fonts/`, and the font in `chess-geass/extension/`.
 
 SPDX-License-Identifier: `GPL-3.0-only`

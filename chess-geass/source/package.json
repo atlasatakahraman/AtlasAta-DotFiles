@@ -1,0 +1,13 @@
+{
+  "name": "chess-geass",
+  "private": true,
+  "license": "GPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "theme:build": "bun --bun build.ts",
+    "theme:draw": "bun --bun draw.ts"
+  },
+  "devDependencies": {
+    "three": "0.188.0"
+  }
+}

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Chess Geass</title>
+<link rel="stylesheet" href="popup.css">
+<header>
+  <img src="icon-48.png" width="24" height="24" alt="">
+  <h1>Chess Geass</h1>
+  <label class="switch">Theme <input type="checkbox" role="switch" name="on" checked></label>
+</header>
+<fieldset aria-describedby="note">
+  <legend>View</legend>
+  <label><input type="radio" name="view" value="front"><img src="view-front.webp" alt="">Front</label>
+  <label><input type="radio" name="view" value="seat"><img src="view-seat.webp" alt="">Your seat</label>
+  <label><input type="radio" name="view" value="lean" checked><img src="view-lean.webp" alt="">Leaning over</label>
+  <label><input type="radio" name="view" value="above"><img src="view-above.webp" alt="">From above</label>
+</fieldset>
+<p id="note" aria-live="polite"></p>
+<script type="module" src="popup.js"></script>
+</html>
